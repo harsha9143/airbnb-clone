@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head', {pageTitle: pageTitle}) %>
+  </head>
+  <body>
+    <header><%- include('../partials/nav') %></header>
+    <h1>Favourites Page</h1>
+    <ul style="display: flex; flex-wrap: wrap; justify-content: flex-start;">
+      <% favHomes.forEach((home) => { %> <li style="margin: 10px 20px; border: 2px solid grey; padding: 10px; border-radius: 4%; list-style-type: none;"> <%- include('../partials/homecard', {house : home}) %> </li> <%}) %>
+    </ul>
+    
+  </body>
+</html>

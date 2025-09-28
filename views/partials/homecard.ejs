@@ -1,0 +1,35 @@
+<div class="home-card">
+  <div class="home-image">
+    <img src="/<%= house.image %>" alt="home image" />
+  </div>
+
+  <div class="home-details">
+    <p><strong>House Name:</strong> <%= house.name %></p>
+    <p><strong>Cost per night:</strong> ₹<%= house.cost %></p>
+    <p><strong>Location:</strong> <%= house.location %></p>
+    <p><strong>Rating:</strong> <%= house.rating %> ⭐</p>
+  </div>
+
+  <div class="home-actions">
+    <% if(!user || (user && user.usertype !== "host")) { %>
+    <a href="/homes/<%= house._id %>" class="btn btn-primary">Details</a>
+    <button type="submit" class="btn btn-success">Stay Here</button>
+    <% } %>
+
+    <% if(currentPage !== 'favourites') { %>
+      <% if(user && user.usertype === "host") { %>
+      <div><%- include('./edit-details', {house: house}) %></div>
+      <div><%- include('./delete-home', {house: house}) %></div>
+      <% } else { %>
+        <% if(isLoggedIn) { %>
+        <div><%- include('./favourite', {house: house}) %></div>
+        <% } %>
+      <% } %>
+
+    <% } %>
+
+    <% if(currentPage === 'favourites') { %>
+      <div><%- include('./delete-favourite', {house: house}) %></div>
+    <% } %>
+  </div>
+</div>

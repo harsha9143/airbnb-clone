@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head') %>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/navbar.css" />
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 0;
+      }
+      .home-container {
+        background: #fff;
+        max-width: 480px;
+        margin: 40px auto;
+        padding: 32px 32px 24px 32px;
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+      .home-container h1 {
+        text-align: center;
+        color: #e74c3c;
+        margin-bottom: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .form-group {
+        position: relative;
+        margin-bottom: 22px;
+        padding-right: 40px;
+      }
+      .form-group label {
+        font-weight: 600;
+        margin-bottom: 7px;
+        display: block;
+        color: #333;
+      }
+      .form-group .input-icon-inside {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #e74c3c;
+        font-size: 16px;
+        pointer-events: none;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px 12px 10px 38px;
+        border: 1px solid #ddd;
+        border-radius: 7px;
+        font-size: 15px;
+        background: #fafafa;
+        transition: border 0.2s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border: 1.5px solid #e74c3c;
+        outline: none;
+        background: #fff;
+      }
+      .form-group textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .btn-add-home {
+        width: 100%;
+        background: #e74c3c;
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        padding: 12px 0;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-top: 10px;
+        box-shadow: 0 2px 8px rgba(231, 76, 60, 0.08);
+      }
+      .btn-add-home:hover {
+        background: #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <header><%- include('../partials/nav') %></header>
+    <main>
+      <div class="home-container">
+        <h1><i class="fa-solid fa-house-circle-plus"></i> Add Your Home</h1>
+        <form
+          action="/host/add-home"
+          method="POST"
+          enctype="multipart/form-data"
+        >
+          <div class="form-group">
+            <label for="name"
+              ><i class="fa-solid fa-signature"></i> Home Name</label
+            >
+            <span class="input-icon-inside"
+              ><i class="fa-solid fa-signature"></i
+            ></span>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Cozy Cottage"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="cost"
+              ><i class="fa-solid fa-indian-rupee-sign"></i> Cost per
+              Night</label
+            >
+            <span class="input-icon-inside"
+              ><i class="fa-solid fa-indian-rupee-sign"></i
+            ></span>
+            <input
+              type="number"
+              id="cost"
+              name="cost"
+              placeholder="e.g. 1500"
+              min="0"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="location"
+              ><i class="fa-solid fa-location-dot"></i> Location</label
+            >
+            <span class="input-icon-inside"
+              ><i class="fa-solid fa-location-dot"></i
+            ></span>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              placeholder="e.g. Shimla"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="rating"><i class="fa-solid fa-star"></i> Rating</label>
+            <span class="input-icon-inside"
+              ><i class="fa-solid fa-star"></i
+            ></span>
+            <input
+              type="number"
+              id="rating"
+              name="rating"
+              placeholder="e.g. 4.5"
+              min="0"
+              max="5"
+              step="0.1"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="image"
+              ><i class="fa-solid fa-image"></i> Image URL</label
+            >
+            <span class="input-icon-inside"
+              ><i class="fa-solid fa-image"></i
+            ></span>
+            <input
+              type="file"
+              id="image"
+              name="image"
+              accept="image/*"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="description"
+              ><i class="fa-solid fa-align-left"></i> Description</label
+            >
+            <span class="input-icon-inside"
+              ><i class="fa-solid fa-align-left"></i
+            ></span>
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Describe your home..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-add-home">
+            <i class="fa-solid fa-plus"></i> Add Home
+          </button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

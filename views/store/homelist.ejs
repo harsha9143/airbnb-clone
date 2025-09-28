@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body>
+    <header>
+      <%- include('../partials/nav') %>
+    </header>    
+<main>
+  <h1>Welcome to home page</h1>
+      <h3>Houses available</h3>
+      <ul style="display: flex; flex-wrap: wrap; justify-content: center;">
+        <% registeredHomes.forEach(function(house) { %>
+  <li style="margin: 10px 20px; border: 2px solid grey; padding: 10px; border-radius: 4%; list-style-type: none;"> <%- include('../partials/homecard', {house: house}) %></li>
+<% }); %>
+
+      </ul>
+    </main>
+  </body>
+</html>

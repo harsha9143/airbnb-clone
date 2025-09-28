@@ -1,0 +1,137 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head', {pageTitle: pageTitle}) %>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 0;
+      }
+      .home-detail-container {
+        background: #fff;
+        max-width: 700px;
+        margin: 40px auto 0 auto;
+        padding: 32px 32px 24px 32px;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      }
+      .home-detail-header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+      .home-detail-header h1 {
+        color: #e74c3c;
+        font-size: 2.1rem;
+        font-weight: 700;
+        margin: 0;
+      }
+      .home-image {
+        width: 100%;
+        max-height: 340px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 22px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      }
+      .home-info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 18px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+      }
+      .home-info-list li {
+        font-size: 1.1rem;
+        color: #444;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .home-info-list li i {
+        color: #e74c3c;
+        font-size: 1.2rem;
+      }
+      .home-description {
+        margin: 18px 0 0 0;
+        font-size: 1.08rem;
+        color: #222;
+        line-height: 1.6;
+        background: #f9f9f9;
+        padding: 18px 18px 12px 18px;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      }
+      .action-buttons {
+        margin-top: 28px;
+        display: flex;
+        gap: 18px;
+      }
+      .action-buttons .btn {
+        padding: 10px 28px;
+        border-radius: 7px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        box-shadow: 0 2px 8px rgba(231,76,60,0.08);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #c0392b;
+      }
+      .btn-outline {
+        background: #fff;
+        color: #e74c3c;
+        border: 1.5px solid #e74c3c;
+      }
+      .btn-outline:hover {
+        background: #e74c3c;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header><%- include('../partials/nav') %></header>
+
+    <main>
+      <div class="home-detail-container">
+        <div class="home-detail-header">
+          <i class="fa-solid fa-house fa-2x"></i>
+          <h1><%= houseDetails.name %></h1>
+        </div>
+          <img src="/<%= houseDetails.image %>" alt="<%= houseDetails.name %>" class="home-image">
+
+        <ul class="home-info-list">
+          <li><i class="fa-solid fa-indian-rupee-sign"></i> <strong>Cost per night:</strong> ₹<%= houseDetails.cost %></li>
+          <li><i class="fa-solid fa-location-dot"></i> <strong>Location:</strong> <%= houseDetails.location %></li>
+          <li><i class="fa-solid fa-star"></i> <strong>Rating:</strong> <%= houseDetails.rating %></li>
+        </ul>
+        <div class="home-description">
+          <strong>Description:</strong>
+          <p><%= houseDetails.description %></p>
+        </div>
+        <div class="action-buttons">
+          <a href="/rules/<%= houseDetails._id %>" class="btn btn-outline"><i class="fa-solid fa-file-alt"></i> Download House Rules</a><br /><br />
+          <a href="/book/<%= houseDetails._id %>" class="btn btn-primary"><i class="fa-solid fa-bed"></i> Book Now</a>
+          <a href="/favourite/add/<%= houseDetails._id %>" class="btn btn-outline"><i class="fa-solid fa-heart"></i> Add to Favourites</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

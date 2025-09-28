@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head') %>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+
+      form {
+        max-width: 400px;
+        margin: auto;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+      }
+
+      label {
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      input[type="email"],
+      input[type="password"] {
+        padding: 8px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        padding: 10px;
+        width: 100%;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/navbar.css" />
+  </head>
+  <body>
+    <header><%- include('../partials/nav') %></header>
+    <main>
+      <form action="/auth/account" method="POST" class="login-container">
+        <div class="form-group">
+          <h1>Login to your account</h1>
+        </div>
+
+        <% if(typeof errorMessage !== "undefined") { %>
+          <ul class="error-message form-group">
+            <% errorMessage.forEach(err => { %> 
+              <li> <%= err %></li>
+            <% }) %>
+          </ul>
+        <% } %>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Enter email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+
+        <button type="submit" style="background-color: #ff385c; color: white;"><i class="fas fa-sign-in-alt"></i>Login</button>
+
+        <div class="signup-link" style="text-align:center; margin-top: 16px;">
+          <span>Don't have an account?</span>
+          <a href="/auth/signup" class="btn" style="margin-left: 8px; color: #ff385c;">
+            <i class="fas fa-user-plus"></i> Sign Up
+          </a>
+        </div>
+      </form>
+
+  </main>
+  </body>
+</html>
